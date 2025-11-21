@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Available Products</h2>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">                
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description }}</p>
+                    <p><strong>${{ product.price }}</strong></p>
+                    <form method="post" action="{% url 'add_to_cart' product.id %}">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="1" min="1" class="form-control mb-2" style="width:80px;">
+                        <button type="submit" class="btn btn-primary w-100">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No products available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+`` This Works
+- `row` creates a horizontal container.
+- `col-md-4` divides the row into 3 equal columns (for medium screens and up).
+- `card` gives a nice Bootstrap card layout for each product.
+
+---
+
+✅ Result:
+- Products will appear **side-by-side in rows of 3**.
+- On smaller screens, they stack responsively.
+
+---
+

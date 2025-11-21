@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Your Orders</h2>
+    {% if orders %}
+        <div class="list-group">
+            {% for order in orders %}
+            <div class="list-group-item mb-3">
+                <h5>Order #{{ order.id }} - {{ order.created_at|date:"M d, Y" }}</h5>
+                <p>Status: <span class="badge bg-info">{{ order.status }}</span></p>
+                <p>Total: <strong>${{ order.total_price }}</strong></p>
+                <ul>
+                    {% for item in order.items.all %}
+                    <li>{{ item.product.name }} (x{{ item.quantity }}) - ${{ item.price }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>You have no past orders.</p>
+    {% endif %}
+</div>
+{% endblock %}
